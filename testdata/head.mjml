@@ -1,0 +1,30 @@
+<mjml lang="en" dir="ltr" owa="desktop">
+  <mj-head>
+    <mj-title>Order &amp; delivery</mj-title>
+    <mj-preview>Your order is on its way</mj-preview>
+    <mj-breakpoint width="520px" />
+    <mj-font name="Raleway" href="https://fonts.googleapis.com/css?family=Raleway" />
+    <mj-attributes>
+      <mj-all font-family="Raleway, Arial" padding="0px" />
+      <mj-text color="#ff0000" font-size="15px" />
+      <mj-section background-color="#abc" />
+      <mj-button background-color="#123" />
+    </mj-attributes>
+    <mj-style>
+      .link-nostyle { color: inherit; text-decoration: none; }
+    </mj-style>
+    <mj-style>
+      @media (max-width: 480px) { .hide-mobile { display: none; } }
+    </mj-style>
+  </mj-head>
+  <mj-body background-color="#e0e0e0" width="500px">
+    <mj-section>
+      <mj-column>
+        <mj-text>Defaults from mj-attributes</mj-text>
+        <mj-text color="#00f" padding="10px">Own colour</mj-text>
+        <mj-button href="https://example.com">Track</mj-button>
+        <mj-image src="https://example.com/x.png" />
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

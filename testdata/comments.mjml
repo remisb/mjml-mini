@@ -1,0 +1,19 @@
+<mjml>
+  <mj-head>
+    <!-- head comment -->
+    <mj-title>Comments</mj-title>
+  </mj-head>
+  <mj-body>
+    <!-- before the section -->
+    <mj-section>
+      <!-- in the section -->
+      <mj-column>
+        <!-- in the column -->
+        <mj-text>Text <!-- inside text --></mj-text>
+      </mj-column>
+      <mj-column>
+        <mj-text>Second column</mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

@@ -1,0 +1,14 @@
+<mjml>
+  <mj-body>
+    <mj-section>
+      <mj-column>
+        <mj-divider />
+        <mj-divider border-color="#ccc" border-width="1px" border-style="dashed" width="50%" align="left" padding="5px 0" />
+        <mj-divider width="200px" align="right" container-background-color="#eee" />
+        <mj-divider width="80%" padding-left="40px" padding-right="10px" css-class="rule" />
+        <mj-spacer />
+        <mj-spacer height="50px" container-background-color="#f00" padding="5px" css-class="gap" />
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

@@ -1,0 +1,59 @@
+# golangci-lint v2, the version CI pins (run with `go run …@v2.14.0`, built
+# with this module's Go), set up as remisb/foundation's.
+version: "2"
+
+run:
+  timeout: 5m
+
+linters:
+  default: standard # errcheck, govet, ineffassign, staticcheck, unused
+  enable:
+    - depguard
+    - errorlint
+    - exhaustive
+    - gocritic
+    - nilerr
+    - revive
+    - forbidigo
+  settings:
+    staticcheck:
+      checks:
+        - all
+        - -ST1003 # naming (initialisms)
+        - -QF*    # quick-fix suggestions, not bugs
+    depguard:
+      rules:
+        # The library's one dependency is golang.org/x/net/html, and only
+        # the fidelity test reads HTML with it.
+        standard-library-only:
+          files:
+            - "!**/*_test.go"
+          allow:
+            - $gostd
+            - github.com/remisb/mjml-mini
+        # Parsing knows nothing of components; rendering knows no public API.
+        layers:
+          files:
+            - "**/internal/**"
+          deny:
+            - pkg: github.com/remisb/mjml-mini$
+              desc: "internal packages do not import the public package"
+    forbidigo:
+      forbid:
+        - pattern: '^fmt\.Print'
+          msg: "a library prints nothing"
+  exclusions:
+    presets:
+      - std-error-handling
+      - common-false-positives
+    rules:
+      - path: _test\.go
+        linters: [errcheck, forbidigo]
+      - path: example_test\.go
+        linters: [forbidigo]
+
+formatters:
+  enable: [gofumpt, goimports]
+  settings:
+    goimports:
+      local-prefixes: [github.com/remisb/mjml-mini]

@@ -1,0 +1,13 @@
+<mjml>
+  <mj-body>
+    <mj-section>
+      <mj-column>
+        <mj-button href="https://example.com/pay">Pay now</mj-button>
+        <mj-button>No link</mj-button>
+        <mj-button href="https://example.com" width="300px" border="2px solid #000" inner-padding="12px 30px" background-color="#e85" color="#000" font-size="18px" font-weight="bold" border-radius="0" align="left" rel="noopener" title="Open" name="cta" target="_self" text-align="left" vertical-align="top" height="50px" letter-spacing="2px" line-height="30px" text-transform="uppercase" text-decoration="underline" font-style="italic" container-background-color="#eee" css-class="cta">Wide button</mj-button>
+        <mj-button href="#" width="50%" border-top="1px solid red" border-bottom="3px dotted blue" align="right" padding="0 0 20px">Percent</mj-button>
+        <mj-button href="#" border-left="4px solid #0a0" border-right="6px solid #0a0" width="200px" inner-padding="10px">Side borders</mj-button>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

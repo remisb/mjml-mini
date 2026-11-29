@@ -1,0 +1,28 @@
+<mjml>
+  <mj-head>
+    <mj-attributes>
+      <mj-text padding="4px 20px" />
+      <mj-class name="blue" color="#0000ff" css-class="is-blue" />
+      <mj-class name="big" font-size="22px" css-class="is-big" />
+      <mj-class name="card" background-color="#fafafa" padding="12px">
+        <mj-text color="#444" font-style="italic" />
+        <mj-button background-color="#0a0" />
+      </mj-class>
+    </mj-attributes>
+  </mj-head>
+  <mj-body>
+    <mj-section mj-class="card">
+      <mj-column>
+        <mj-text>Inherits the card's mj-text defaults</mj-text>
+        <mj-text mj-class="blue big">Two classes</mj-text>
+        <mj-text mj-class="blue" css-class="own" color="#f00">Own attributes win</mj-text>
+        <mj-button href="#">Card button</mj-button>
+      </mj-column>
+    </mj-section>
+    <mj-section>
+      <mj-column>
+        <mj-text mj-class="big">No card here</mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>
