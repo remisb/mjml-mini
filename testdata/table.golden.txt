@@ -1,0 +1,6 @@
+Prekė | Kiekis | Kaina
+Dienos bilietas | 2 | 58,00 €
+
+Fixed | layout
+
+Eighty percent

@@ -1,0 +1,9 @@
+Inherits the card's mj-text defaults
+
+Two classes
+
+Own attributes win
+
+Card button
+
+No card here

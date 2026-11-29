@@ -1,6 +1,9 @@
 package render
 
-import "github.com/remisb/mjml-mini/internal/css"
+import (
+	"github.com/remisb/mjml-mini/internal/css"
+	"github.com/remisb/mjml-mini/internal/plain"
+)
 
 // mj-button: mjml-button/lib/index.js.
 
@@ -22,9 +25,12 @@ func (c *comp) buttonLinkWidth() av {
 
 func renderButton(c *comp) string {
 	tag := "p"
+	href := ""
 	if c.is("href") {
 		tag = "a"
+		href = c.attr("href")
 	}
+	c.d.addText(plain.Link(c.n.content, href))
 	target := unset("target")
 	if tag == "a" {
 		target = c.p("target")

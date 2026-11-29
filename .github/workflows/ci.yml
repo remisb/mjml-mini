@@ -25,3 +25,17 @@ jobs:
           go-version-file: go.mod
       - name: scripts/check.sh
         run: scripts/check.sh
+
+  fidelity:
+    name: official MJML output is current
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      # Regenerates every testdata/*.official.html with the pinned MJML and
+      # fails if one differs from the committed oracle (or one is stale).
+      # The check job's TestFidelity then compares mjml-mini with them.
+      - name: scripts/fixtures.sh --check
+        run: scripts/fixtures.sh --check

@@ -1,7 +1,10 @@
 package render
 
+import "github.com/remisb/mjml-mini/internal/plain"
+
 // mj-text: mjml-text/lib/index.js.
 func renderText(c *comp) string {
+	c.d.addText(plain.Text(c.n.content))
 	content := `
       <div
         ` + htmlAttrs(lit("style", styles(

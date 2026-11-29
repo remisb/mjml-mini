@@ -59,8 +59,8 @@ func TestFidelity(t *testing.T) {
 	t.Logf("%d fixtures byte-identical to MJML's output", identical)
 }
 
-// TestGolden pins mjml-mini's own output, so a change to it shows up as a
-// diff to review. Run go test -run TestGolden -update to rewrite them.
+// TestGolden pins mjml-mini's own output, the HTML and the text
+// alternative, so a change to either shows up as a diff to review. Run go test -run TestGolden -update to rewrite them.
 func TestGolden(t *testing.T) {
 	for _, f := range fixtures(t) {
 		name := strings.TrimSuffix(filepath.Base(f), ".mjml")
@@ -73,19 +73,21 @@ func TestGolden(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			golden := filepath.Join("testdata", name+".golden.html")
-			if *update {
-				if err := os.WriteFile(golden, []byte(res.HTML), 0o644); err != nil {
-					t.Fatal(err)
+			for ext, got := range map[string]string{".golden.html": res.HTML, ".golden.txt": res.Text} {
+				golden := filepath.Join("testdata", name+ext)
+				if *update {
+					if err := os.WriteFile(golden, []byte(got), 0o644); err != nil {
+						t.Fatal(err)
+					}
+					continue
 				}
-				return
-			}
-			want, err := os.ReadFile(golden)
-			if err != nil {
-				t.Fatalf("%v; run go test -run TestGolden -update", err)
-			}
-			if res.HTML != string(want) {
-				t.Errorf("output differs from %s; run go test -run TestGolden -update and review the diff", golden)
+				want, err := os.ReadFile(golden)
+				if err != nil {
+					t.Fatalf("%v; run go test -run TestGolden -update", err)
+				}
+				if got != string(want) {
+					t.Errorf("output differs from %s; run go test -run TestGolden -update and review the diff", golden)
+				}
 			}
 		})
 	}
