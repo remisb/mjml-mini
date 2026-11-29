@@ -49,7 +49,8 @@ type Options struct {
 type Result struct {
 	// HTML is the email's HTML document.
 	HTML string
-	// Text is a plain-text alternative made from the template's text.
+	// Text is meant for a plain-text alternative; it is not filled yet and
+	// is always "".
 	Text string
 	// Title is mj-title's text and Preview mj-preview's, with entities
 	// decoded and tags removed; both are "" when absent.

@@ -256,7 +256,7 @@ func checkAnyAttrs(n *parse.Node, skip string) error {
 
 func validateBody(n *parse.Node) error {
 	k := kinds[n.Tag]
-	if err := checkAttrs(n, k.allowed, n.Tag != "mj-raw"); err != nil {
+	if err := checkAttrs(n, k.allowed, true); err != nil {
 		return err
 	}
 	for _, ch := range n.Children {
@@ -266,7 +266,7 @@ func validateBody(n *parse.Node) error {
 		if ch.Text {
 			return textIn(ch, n.Tag)
 		}
-		if !slices.Contains(k.children, ch.Tag) {
+		if _, ok := kinds[ch.Tag]; !ok || !slices.Contains(k.children, ch.Tag) {
 			return notAllowed(ch, n.Tag, k.children)
 		}
 		if err := validateBody(ch); err != nil {

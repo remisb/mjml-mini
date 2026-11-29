@@ -28,6 +28,8 @@ var unsupported = map[string]bool{
 	"mj-accordion": true, "mj-accordion-element": true, "mj-accordion-text": true, "mj-accordion-title": true,
 	"mj-carousel": true, "mj-carousel-image": true, "mj-hero": true, "mj-html-attribute": true,
 	"mj-html-attributes": true, "mj-include": true, "mj-navbar": true, "mj-navbar-link": true, "mj-selector": true,
+	// Not yet: they follow in the next change.
+	"mj-group": true, "mj-social": true, "mj-social-element": true, "mj-table": true, "mj-wrapper": true,
 }
 
 // headTags are the elements mj-head may hold, with the attributes each takes.

@@ -186,3 +186,36 @@ func TestMinify(t *testing.T) {
 		t.Errorf("minify joined inline elements: %s", res.HTML)
 	}
 }
+
+// TestLaterComponents checks that components outside this change's subset
+// are refused, not a crash.
+func TestLaterComponents(t *testing.T) {
+	for _, src := range []string{
+		body("<mj-wrapper></mj-wrapper>"),
+		body("<mj-section><mj-group></mj-group></mj-section>"),
+		column("<mj-table><tr><td>x</td></tr></mj-table>"),
+		column("<mj-social></mj-social>"),
+	} {
+		_, err := Compile([]byte(src), Options{})
+		var e *Error
+		if !errors.As(err, &e) || !strings.Contains(e.Msg, "is not supported") {
+			t.Errorf("got %v", err)
+		}
+	}
+}
+
+func TestMinifyKeepsTextAngles(t *testing.T) {
+	res, err := Compile([]byte(column("<mj-text>if a < b and c > d</mj-text>")), Options{Minify: true})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(res.HTML, "if a < b and c > d") {
+		t.Error("minify changed text with angle brackets")
+	}
+}
+
+func TestRawCSSClass(t *testing.T) {
+	if _, err := Compile([]byte(column(`<mj-raw css-class="x"><p>hi</p></mj-raw>`)), Options{}); err != nil {
+		t.Error(err)
+	}
+}

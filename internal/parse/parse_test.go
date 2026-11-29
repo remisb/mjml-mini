@@ -77,3 +77,13 @@ func TestErrors(t *testing.T) {
 		}
 	}
 }
+
+func TestNestedRawWithQuotedAngle(t *testing.T) {
+	root, err := Parse([]byte(`<mjml><mj-text><mj-text title="a>b"/>x</mj-text></mjml>`))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := root.Children[0].Content; got != `<mj-text title="a>b"/>x` {
+		t.Errorf("content = %q", got)
+	}
+}

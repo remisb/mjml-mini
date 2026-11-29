@@ -26,7 +26,7 @@ func Minify(s string) string {
 	b.Grow(len(s))
 	prevInline := false
 	for i := 0; i < len(s); {
-		if s[i] == '<' {
+		if startsTag(s, i) {
 			j, name := tagEnd(s, i)
 			tag := s[i:j]
 			i = j
@@ -50,11 +50,9 @@ func Minify(s string) string {
 			}
 			continue
 		}
-		j := strings.IndexByte(s[i:], '<')
-		if j < 0 {
-			j = len(s)
-		} else {
-			j += i
+		j := i + 1
+		for j < len(s) && !startsTag(s, j) {
+			j++
 		}
 		nextInline := false
 		if j < len(s) {
@@ -109,6 +107,16 @@ func minifyTag(tag string) string {
 		b.WriteByte(c)
 	}
 	return b.String()
+}
+
+// startsTag reports whether a tag, comment or declaration starts at i; a
+// '<' before anything else is text.
+func startsTag(s string, i int) bool {
+	if s[i] != '<' || i+1 >= len(s) {
+		return false
+	}
+	c := s[i+1]
+	return c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c == '/' || c == '!' || c == '?'
 }
 
 func isVerbatim(name string) bool {

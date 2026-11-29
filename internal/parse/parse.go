@@ -333,8 +333,7 @@ func (p *parser) rawContent(n *Node) error {
 			return nil
 		case hasFoldPrefix(rest, open) && tagEnds(rest, len(open)):
 			// A nested element of the same name, unless it closes itself.
-			end := bytes.IndexByte(rest, '>')
-			if end > 0 && rest[end-1] != '/' {
+			if end := tagClose(rest); end > 0 && rest[end-1] != '/' {
 				depth++
 			}
 		}
@@ -342,6 +341,25 @@ func (p *parser) rawContent(n *Node) error {
 		i += size
 	}
 	return &Error{n.Line, n.Col, fmt.Sprintf("<%s> is never closed", n.Tag)}
+}
+
+// tagClose returns the offset of the '>' that ends the tag at the start of
+// b, skipping quoted attribute values, or -1.
+func tagClose(b []byte) int {
+	var quote byte
+	for i, c := range b {
+		switch {
+		case quote != 0:
+			if c == quote {
+				quote = 0
+			}
+		case c == '"' || c == '\'':
+			quote = c
+		case c == '>':
+			return i
+		}
+	}
+	return -1
 }
 
 func hasFoldPrefix(b []byte, prefix string) bool {

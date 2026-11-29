@@ -23,6 +23,18 @@ npm install --silent --no-audit --no-fund --ignore-scripts --prefix "$out/npm" "
 mjml="$out/npm/node_modules/.bin/mjml"
 
 status=0
+# An oracle whose fixture is gone is stale.
+for f in testdata/*.official.html; do
+	[ -e "$f" ] || continue
+	if [ ! -e "testdata/$(basename "$f" .official.html).mjml" ]; then
+		if $check; then
+			echo "$f has no fixture; remove it"
+			status=1
+		else
+			rm "$f"
+		fi
+	fi
+done
 for f in testdata/*.mjml; do
 	name=$(basename "$f" .mjml)
 	# Strict validation: a fixture MJML itself would warn about is a bad
