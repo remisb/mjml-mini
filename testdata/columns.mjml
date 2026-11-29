@@ -1,0 +1,35 @@
+<mjml>
+  <mj-body width="640px" background-color="#f4f4f4" css-class="page">
+    <mj-section background-color="#fff" padding="10px 15px" border="1px solid #ddd" css-class="intro" text-align="left">
+      <mj-column>
+        <mj-text>One</mj-text>
+      </mj-column>
+      <mj-column>
+        <mj-text>Two</mj-text>
+      </mj-column>
+      <mj-column>
+        <mj-text>Three</mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section direction="rtl" padding-left="20px" border-radius="8px">
+      <mj-column width="35%" vertical-align="middle" background-color="#eee" border="2px dashed #ccc" css-class="side">
+        <mj-text align="center" color="#333">Narrow</mj-text>
+      </mj-column>
+      <mj-column width="65%" padding="8px" inner-background-color="#fafafa" inner-border="1px solid #999" inner-border-radius="4px" border-radius="6px">
+        <mj-text font-size="16px" line-height="24px" font-family="Arial, sans-serif" letter-spacing="1px" text-transform="uppercase" container-background-color="#ffe" padding="5px 10px 15px">Wide with a gutter</mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section padding="0">
+      <mj-column width="200px" padding-left="10px" padding-right="10px" border-left="3px solid red">
+        <mj-text height="80px" font-weight="bold" font-style="italic" text-decoration="underline">Fixed column</mj-text>
+      </mj-column>
+      <mj-column width="440px" vertical-align="bottom" direction="rtl">
+        <mj-text align="justify" padding-top="0" padding-bottom="0">Justified text, <a href="https://example.com/a?b=1&amp;c=2">a link</a>.</mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section>
+      <mj-column width="33.33%"><mj-text>A third</mj-text></mj-column>
+      <mj-column width="66.67%"><mj-text>Two thirds</mj-text></mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

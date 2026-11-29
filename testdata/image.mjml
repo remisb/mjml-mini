@@ -1,0 +1,15 @@
+<mjml>
+  <mj-body>
+    <mj-section>
+      <mj-column>
+        <mj-image src="https://example.com/logo.png" alt="Logo" />
+        <mj-image src="https://example.com/a.png" width="120px" href="https://example.com" target="_self" rel="noopener" name="logo" title="Home" align="left" border-radius="50%" height="120px" css-class="round" />
+        <mj-image src="https://example.com/b.png" fluid-on-mobile="true" width="300px" border="2px solid #000" padding="0" container-background-color="#fafafa" srcset="https://example.com/b.png 1x, https://example.com/b@2x.png 2x" sizes="300px" usemap="#map" max-height="200px" font-size="11px" />
+        <mj-image src="https://example.com/c.png" width="700px" border-left="5px solid red" padding-left="0" padding-right="40px" align="right" />
+      </mj-column>
+      <mj-column>
+        <mj-image src="https://example.com/d.png" height="auto" alt="" />
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

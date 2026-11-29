@@ -1,0 +1,22 @@
+<mjml>
+  <mj-body>
+    <mj-section background-url="https://example.com/bg.jpg" background-color="#333" background-size="cover" background-repeat="no-repeat">
+      <mj-column><mj-text color="#fff">Cover</mj-text></mj-column>
+    </mj-section>
+    <mj-section background-url="https://example.com/tile.png" background-position="bottom right">
+      <mj-column><mj-text>Tiled</mj-text></mj-column>
+    </mj-section>
+    <mj-section background-url="https://example.com/bg.jpg" background-size="200px 100px" background-repeat="no-repeat" background-position-x="30%" background-position-y="center">
+      <mj-column><mj-text>Sized</mj-text></mj-column>
+    </mj-section>
+    <mj-section background-url="https://example.com/bg.jpg" background-size="contain" background-repeat="no-repeat" background-position="left">
+      <mj-column><mj-text>Contain</mj-text></mj-column>
+    </mj-section>
+    <mj-section full-width="full-width" background-color="#0af" css-class="band">
+      <mj-column><mj-text>Full width</mj-text></mj-column>
+    </mj-section>
+    <mj-section full-width="full-width" background-url="https://example.com/hero.jpg" background-size="100%" background-repeat="no-repeat">
+      <mj-column><mj-text>Full width with an image</mj-text></mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

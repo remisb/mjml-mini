@@ -1,0 +1,16 @@
+<mjml>
+  <mj-raw position="file-start"><?php /* generated */ ?></mj-raw>
+  <mj-head>
+    <mj-raw><meta name="color-scheme" content="light"></mj-raw>
+  </mj-head>
+  <mj-body>
+    <mj-raw><div class="banner">Raw in the body</div></mj-raw>
+    <mj-section>
+      <mj-raw><!-- raw in a section --></mj-raw>
+      <mj-column>
+        <mj-raw><tr><td>raw row</td></tr></mj-raw>
+        <mj-text>After raw</mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

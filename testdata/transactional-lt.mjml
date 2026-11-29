@@ -1,0 +1,41 @@
+<mjml lang="lt">
+  <mj-head>
+    <mj-title>Jūsų užsakymas patvirtintas</mj-title>
+    <mj-preview>Užsakymas Nr. 10482 – ačiū, kad renkatės mus!</mj-preview>
+    <mj-attributes>
+      <mj-all font-family="Helvetica, Arial, sans-serif" />
+      <mj-text font-size="15px" line-height="22px" color="#2b2b2b" />
+    </mj-attributes>
+    <mj-style>
+      a { color: #0b6bcb; }
+    </mj-style>
+  </mj-head>
+  <mj-body background-color="#f2f4f7">
+    <mj-section padding="24px 0 8px">
+      <mj-column>
+        <mj-image src="https://example.lt/logo.png" alt="Kabelinis parkas" width="140px" href="https://example.lt" />
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#ffffff" border-radius="8px" padding="24px 16px">
+      <mj-column>
+        <mj-text font-size="24px" line-height="30px" font-weight="bold">Ačiū, Gintarė!</mj-text>
+        <mj-text>
+          <p>Jūsų užsakymas <strong>Nr. 10482</strong> patvirtintas. Bilietus rasite savo paskyroje,
+          o užsakymo informaciją galite peržiūrėti <a href="https://example.lt/uzsakymai/10482?utm_source=el.pastas&amp;utm_medium=email">čia</a>.</p>
+          <p>Apsilankymo data: <b>2026 m. gruodžio 12 d.</b>, 14:00–16:00.</p>
+        </mj-text>
+        <mj-button href="https://example.lt/bilietai/10482" background-color="#0b6bcb" border-radius="6px" font-size="16px" inner-padding="14px 28px">Peržiūrėti bilietus</mj-button>
+        <mj-divider border-width="1px" border-color="#e3e6ea" padding="24px 25px" />
+        <mj-text font-size="13px" color="#5f6b7a">Turite klausimų? Parašykite mums <a href="mailto:info@example.lt">info@example.lt</a> arba skambinkite +370 600 00000.</mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section padding="16px 0 32px">
+      <mj-column>
+        <mj-text align="center" font-size="12px" line-height="18px" color="#8a94a3">
+          UAB „Pavyzdys“, Vilniaus g. 1, LT-01100 Vilnius<br />
+          Šį laišką gavote, nes užsisakėte bilietus. <a href="https://example.lt/nustatymai">Pranešimų nustatymai</a>
+        </mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>
