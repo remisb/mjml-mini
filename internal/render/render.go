@@ -29,6 +29,9 @@ type Output struct {
 	HTML string
 	// Title and Preview are mj-title's and mj-preview's contents as written.
 	Title, Preview string
+	// Text is the plain text of the body's mj-text, mj-button and mj-table
+	// contents, in order, a blank line between them.
+	Text string
 }
 
 // defaultFonts are MJML's, in its order.
@@ -59,6 +62,7 @@ type doc struct {
 	title, preview  string
 	styles          []string
 	headRaw         []string
+	texts           []string
 	beforeDoctype   string
 	lang, dir       string
 	owaDesktop      bool
@@ -144,7 +148,14 @@ func Render(root *parse.Node, opts Options) (*Output, error) {
 	content = minifyOutlookConditionals(content)
 	d.beforeDoctype = strings.Join(fileStart, "\n")
 	html := mergeOutlookConditionals(d.skeleton(content))
-	return &Output{HTML: html, Title: d.title, Preview: d.preview}, nil
+	return &Output{HTML: html, Title: d.title, Preview: d.preview, Text: strings.Join(d.texts, "\n\n")}, nil
+}
+
+// addText adds a component's plain text to the text alternative.
+func (d *doc) addText(s string) {
+	if s != "" {
+		d.texts = append(d.texts, s)
+	}
 }
 
 func (d *doc) addFont(name, url string) {

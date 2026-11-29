@@ -1,0 +1,9 @@
+Pay now (https://example.com/pay)
+
+No link
+
+Wide button (https://example.com)
+
+Percent
+
+Side borders

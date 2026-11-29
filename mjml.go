@@ -2,8 +2,9 @@
 //
 // It covers the common subset of MJML 4: mj-head with mj-title, mj-preview,
 // mj-attributes, mj-font, mj-style and mj-breakpoint, and in mj-body the
-// layout (mj-section, mj-column) with mj-text, mj-button, mj-image,
-// mj-divider, mj-spacer and mj-raw. The HTML follows MJML 4.15.3's own
+// layout (mj-wrapper, mj-section, mj-group, mj-column) with mj-text,
+// mj-button, mj-image, mj-divider, mj-spacer, mj-table, mj-social and
+// mj-raw. The HTML follows MJML 4.15.3's own
 // templates: nested tables, column widths with media queries, conditional
 // comments for Outlook and the hidden preview text. Anything outside the
 // subset, and any attribute a component does not take, is an *Error naming
@@ -15,6 +16,7 @@
 //		// show e.Line, e.Col and e.Msg next to the template
 //	}
 //
+// Result.Text is a plain-text alternative for the email's text/plain part.
 // Compile does no I/O: there is no mj-include, and fonts are only linked.
 package mjml
 
@@ -49,8 +51,10 @@ type Options struct {
 type Result struct {
 	// HTML is the email's HTML document.
 	HTML string
-	// Text is meant for a plain-text alternative; it is not filled yet and
-	// is always "".
+	// Text is a plain-text alternative: the text of the body's mj-text,
+	// mj-button and mj-table contents in order, a blank line between them,
+	// with paragraphs, list items and table rows on lines of their own and
+	// links written as "text (url)".
 	Text string
 	// Title is mj-title's text and Preview mj-preview's, with entities
 	// decoded and tags removed; both are "" when absent.
@@ -82,6 +86,7 @@ func Compile(src []byte, opts Options) (Result, error) {
 	}
 	return Result{
 		HTML:    h,
+		Text:    out.Text,
 		Title:   plain(out.Title),
 		Preview: plain(out.Preview),
 	}, nil

@@ -1,0 +1,23 @@
+<mjml>
+  <mj-body>
+    <mj-wrapper background-color="#f0f0f0" padding="20px" border="1px solid #ccc" border-radius="6px" css-class="outer">
+      <mj-section background-color="#fff">
+        <mj-column><mj-text>First section</mj-text></mj-column>
+      </mj-section>
+      <mj-section padding="10px 0" css-class="second">
+        <mj-column><mj-text>Second section</mj-text></mj-column>
+        <mj-column><mj-button href="#">Button</mj-button></mj-column>
+      </mj-section>
+    </mj-wrapper>
+    <mj-wrapper background-url="https://example.com/bg.jpg" background-size="cover" background-repeat="no-repeat" padding="40px 0">
+      <mj-section>
+        <mj-column><mj-text color="#fff">On an image</mj-text></mj-column>
+      </mj-section>
+    </mj-wrapper>
+    <mj-wrapper full-width="full-width" background-color="#222" padding="0">
+      <mj-section>
+        <mj-column><mj-text color="#fff">Full-width wrapper</mj-text></mj-column>
+      </mj-section>
+    </mj-wrapper>
+  </mj-body>
+</mjml>

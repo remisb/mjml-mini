@@ -22,8 +22,9 @@ itself is the standard library; `.golangci.yml`'s depguard and
 | `mjml.go` | The public API: `Compile`, `Options`, `Result`, `Error`. Everything else is internal. |
 | `internal/parse` | The tokenizer for MJML's XML-like syntax. The elements in `RawTags` keep their contents as raw HTML up to their closing tag; everything else becomes nodes. Text outside raw elements is kept as `Text` nodes for validation to refuse. |
 | `internal/render` | One file per component, each a port of that component's `render` in MJML 4.15.3 (`node_modules/mjml-<name>/lib/index.js`). `spec.go` holds every component's allowed attributes, defaults and children; `validate.go` checks a document against it before anything renders; `render.go` is MJML's core (attribute merging, `renderChildren`, the two conditional-comment passes); `head.go` the head components and the page skeleton; `minify.go` `Options.Minify`. |
+| `internal/plain` | The text alternative: the HTML of mj-text, mj-button and mj-table as lines of text, links as `text (url)`. The renderer calls it as each of those renders, so the text follows the document's order. |
 | `internal/css` | JavaScript's `parseInt`, `parseFloat` and number printing, MJML's `widthParser`, `shorthandParser` and `borderParser`. |
-| `testdata/*.mjml` | Fixtures. Beside each, `*.official.html` is the official compiler's output (`scripts/fixtures.sh`) and `*.golden.html` mjml-mini's own. |
+| `testdata/*.mjml` | Fixtures. Beside each, `*.official.html` is the official compiler's output (`scripts/fixtures.sh`) and `*.golden.html` and `*.golden.txt` mjml-mini's own HTML and text. |
 
 ## Commands
 
@@ -31,7 +32,7 @@ itself is the standard library; `.golangci.yml`'s depguard and
 scripts/check.sh                       # what CI's check job runs; prints "ok" or the failures
 scripts/fixtures.sh                    # regenerate testdata/*.official.html (needs Node)
 scripts/fixtures.sh --check            # fail if they are out of date (CI's fidelity job)
-go test -run TestGolden -update .      # rewrite testdata/*.golden.html, then review the diff
+go test -run TestGolden -update .      # rewrite testdata/*.golden.html and *.golden.txt, then review both diffs
 go test -run TestFidelity/columns -v . # one fixture against MJML
 ```
 

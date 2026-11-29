@@ -1,0 +1,28 @@
+<mjml>
+  <mj-body>
+    <mj-section>
+      <mj-group>
+        <mj-column><mj-text>Left half</mj-text></mj-column>
+        <mj-column><mj-text>Right half</mj-text></mj-column>
+      </mj-group>
+    </mj-section>
+    <mj-section padding="0 10px">
+      <mj-group width="70%" background-color="#eee" vertical-align="middle" direction="rtl" css-class="pair">
+        <mj-column width="40%"><mj-text>Forty</mj-text></mj-column>
+        <mj-column width="60%" vertical-align="bottom"><mj-text>Sixty</mj-text></mj-column>
+      </mj-group>
+      <mj-column width="30%"><mj-text>Beside the group</mj-text></mj-column>
+    </mj-section>
+    <mj-section>
+      <mj-group width="400px">
+        <mj-column width="150px"><mj-image src="https://example.com/a.png" /></mj-column>
+        <mj-column width="250px"><mj-text>Pixel widths</mj-text></mj-column>
+      </mj-group>
+      <mj-group>
+        <mj-column><mj-text>Three</mj-text></mj-column>
+        <mj-column><mj-text>in a</mj-text></mj-column>
+        <mj-column><mj-text>group</mj-text></mj-column>
+      </mj-group>
+    </mj-section>
+  </mj-body>
+</mjml>

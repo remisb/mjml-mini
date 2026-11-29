@@ -1,0 +1,11 @@
+Cover
+
+Tiled
+
+Sized
+
+Contain
+
+Full width
+
+Full width with an image
