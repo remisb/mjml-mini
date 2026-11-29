@@ -32,7 +32,7 @@ itself is the standard library; `.golangci.yml`'s depguard and
 scripts/check.sh                       # what CI's check job runs; prints "ok" or the failures
 scripts/fixtures.sh                    # regenerate testdata/*.official.html (needs Node)
 scripts/fixtures.sh --check            # fail if they are out of date (CI's fidelity job)
-go test -run TestGolden -update .      # rewrite testdata/*.golden.html, then review the diff
+go test -run TestGolden -update .      # rewrite testdata/*.golden.html and *.golden.txt, then review both diffs
 go test -run TestFidelity/columns -v . # one fixture against MJML
 ```
 

@@ -8,10 +8,6 @@ Narrow
 
 Wide with a gutter
 
-Wide with a gutter
-
-Fixed column
-
 Fixed column
 
 Justified text, a link (https://example.com/a?b=1&c=2).

@@ -205,3 +205,13 @@ func TestRawCSSClass(t *testing.T) {
 		t.Error(err)
 	}
 }
+
+func TestTextOncePerComponent(t *testing.T) {
+	res, err := Compile([]byte(body(`<mj-section><mj-column padding="8px"><mj-text>Once</mj-text></mj-column></mj-section>`)), Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if res.Text != "Once" {
+		t.Errorf("Text = %q", res.Text)
+	}
+}
