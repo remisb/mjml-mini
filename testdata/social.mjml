@@ -1,0 +1,20 @@
+<mjml>
+  <mj-body>
+    <mj-section>
+      <mj-column>
+        <mj-social font-size="15px" icon-size="30px" mode="horizontal">
+          <mj-social-element name="facebook" href="https://example.com/">Facebook</mj-social-element>
+          <mj-social-element name="x" href="https://example.com/">X</mj-social-element>
+          <mj-social-element name="instagram-noshare" href="https://instagram.com/example" />
+          <mj-social-element name="linkedin-noshare" href="https://linkedin.com/company/example" background-color="#123456" icon-height="24px" />
+          <mj-social-element src="https://example.com/icon.png" href="https://example.com" alt="Site" title="Our site" css-class="own">Site</mj-social-element>
+        </mj-social>
+        <mj-social mode="vertical" align="left" inner-padding="6px" icon-padding="2px" text-padding="4px 8px" color="#ff0000" border-radius="0" font-weight="bold" text-decoration="underline" line-height="18px" container-background-color="#eee">
+          <mj-social-element name="youtube" href="https://youtube.com/example" rel="noopener" target="_self">YouTube</mj-social-element>
+          <mj-social-element name="github">No link</mj-social-element>
+          <mj-social-element name="web" href="https://example.com" padding="10px" vertical-align="top" font-style="italic" color="#00f" font-family="Georgia" sizes="20px" srcset="https://example.com/w.png 1x">Web</mj-social-element>
+        </mj-social>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

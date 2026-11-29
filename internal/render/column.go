@@ -161,9 +161,12 @@ func renderColumn(c *comp) string {
 	if v := c.attr("css-class"); v != "" {
 		class += " " + v
 	}
-	inner := renderColumnTable(c)
+	// Render the children once: rendering adds media queries and text.
+	var inner string
 	if c.hasGutter() {
 		inner = renderColumnGutter(c)
+	} else {
+		inner = renderColumnTable(c)
 	}
 	return `
       <div

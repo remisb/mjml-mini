@@ -29,6 +29,9 @@ func TestErrors(t *testing.T) {
 		{"unknown element", column("<mj-txt>x</mj-txt>"), 4, 1, "unknown element <mj-txt>"},
 		{"unsupported", body("<mj-hero></mj-hero>"), 3, 1, "<mj-hero> is not supported"},
 		{"include", body(`<mj-include path="x.mjml" />`), 3, 1, "<mj-include> is not supported"},
+		{"hero in a wrapper", body("<mj-wrapper><mj-hero></mj-hero></mj-wrapper>"), 3, 13, "<mj-hero> is not supported"},
+		{"text in a group", body("<mj-section><mj-group><mj-text>x</mj-text></mj-group></mj-section>"), 3, 23, "<mj-text> cannot be used inside <mj-group>"},
+		{"unknown network attribute", column(`<mj-social><mj-social-element nam="x" /></mj-social>`), 4, 31, "does not take the attribute nam"},
 		{"wrong parent", body("<mj-section><mj-text>x</mj-text></mj-section>"), 3, 13, "<mj-text> cannot be used inside <mj-section>"},
 		{"column in body", body("<mj-column></mj-column>"), 3, 1, "<mj-column> cannot be used inside <mj-body>"},
 		{"unknown attribute", column(`<mj-text colr="#fff">x</mj-text>`), 4, 10, "<mj-text> does not take the attribute colr"},
@@ -187,23 +190,6 @@ func TestMinify(t *testing.T) {
 	}
 }
 
-// TestLaterComponents checks that components outside this change's subset
-// are refused, not a crash.
-func TestLaterComponents(t *testing.T) {
-	for _, src := range []string{
-		body("<mj-wrapper></mj-wrapper>"),
-		body("<mj-section><mj-group></mj-group></mj-section>"),
-		column("<mj-table><tr><td>x</td></tr></mj-table>"),
-		column("<mj-social></mj-social>"),
-	} {
-		_, err := Compile([]byte(src), Options{})
-		var e *Error
-		if !errors.As(err, &e) || !strings.Contains(e.Msg, "is not supported") {
-			t.Errorf("got %v", err)
-		}
-	}
-}
-
 func TestMinifyKeepsTextAngles(t *testing.T) {
 	res, err := Compile([]byte(column("<mj-text>if a < b and c > d</mj-text>")), Options{Minify: true})
 	if err != nil {
@@ -217,5 +203,15 @@ func TestMinifyKeepsTextAngles(t *testing.T) {
 func TestRawCSSClass(t *testing.T) {
 	if _, err := Compile([]byte(column(`<mj-raw css-class="x"><p>hi</p></mj-raw>`)), Options{}); err != nil {
 		t.Error(err)
+	}
+}
+
+func TestTextOncePerComponent(t *testing.T) {
+	res, err := Compile([]byte(body(`<mj-section><mj-column padding="8px"><mj-text>Once</mj-text></mj-column></mj-section>`)), Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if res.Text != "Once" {
+		t.Errorf("Text = %q", res.Text)
 	}
 }
